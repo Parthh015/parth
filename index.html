@@ -1,0 +1,964 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070812">
+  <title>CAPTURE | Your Moments. Our Frame.</title>
+  <meta name="description" content="CAPTURE — Professional photography, videography and cinematic reels for weddings, cars, events and special moments.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #070812;
+      --cyan: #00f5ff;
+      --purple: #a855f7;
+      --pink: #ff38c7;
+      --white: #f7f8ff;
+      --muted: #a5a8bd;
+      --glass: rgba(255,255,255,.055);
+      --border: rgba(255,255,255,.13);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .background-glow {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .glow {
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: .2;
+    }
+
+    .glow.one {
+      background: var(--cyan);
+      top: -150px;
+      left: -100px;
+    }
+
+    .glow.two {
+      background: var(--purple);
+      right: -150px;
+      top: 35%;
+    }
+
+    .glow.three {
+      background: var(--pink);
+      bottom: -200px;
+      left: 25%;
+    }
+
+    .container {
+      width: min(1150px, 90%);
+      margin: auto;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1150px, 92%);
+      padding: 15px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15,16,32,.75);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      backdrop-filter: blur(18px);
+      z-index: 1000;
+    }
+
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: var(--cyan);
+      text-shadow: 0 0 15px rgba(0,245,255,.5);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      color: #d8d9e8;
+      transition: .3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+    }
+
+    .menu-btn {
+      display: none;
+      background: transparent;
+      color: white;
+      border: 0;
+      font-size: 25px;
+      cursor: pointer;
+    }
+
+    section {
+      padding: 100px 0;
+      scroll-margin-top: 80px;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 140px;
+    }
+
+    .hero-content {
+      max-width: 760px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 9px 16px;
+      border: 1px solid rgba(0,245,255,.4);
+      border-radius: 30px;
+      color: var(--cyan);
+      background: rgba(0,245,255,.06);
+      font-size: 12px;
+      letter-spacing: 2px;
+      margin-bottom: 25px;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .hero h1 {
+      font-size: clamp(45px, 8vw, 90px);
+      line-height: 1.12;
+      margin-bottom: 20px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, var(--cyan), var(--purple), var(--pink));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 580px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 23px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      transition: .3s;
+      cursor: pointer;
+      border: 1px solid var(--cyan);
+    }
+
+    .btn-primary {
+      background: var(--cyan);
+      color: #050711;
+      box-shadow: 0 0 20px rgba(0,245,255,.25);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--cyan);
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0 25px rgba(0,245,255,.25);
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(28px, 5vw, 43px);
+      margin-bottom: 14px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .glass {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      backdrop-filter: blur(15px);
+    }
+
+    .about-box {
+      padding: 40px;
+      text-align: center;
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .about-box p {
+      color: var(--muted);
+      line-height: 1.9;
+      font-size: 15px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      padding: 30px;
+      transition: .3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-7px);
+      border-color: var(--cyan);
+      box-shadow: 0 0 25px rgba(0,245,255,.1);
+    }
+
+    .service-icon {
+      font-size: 34px;
+      margin-bottom: 20px;
+    }
+
+    .service-card h3 {
+      font-size: 17px;
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .filter-btn {
+      padding: 10px 17px;
+      border: 1px solid var(--border);
+      background: var(--glass);
+      color: white;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--cyan);
+      color: #050711;
+      border-color: var(--cyan);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .portfolio-card {
+      overflow: hidden;
+      position: relative;
+      transition: .3s;
+    }
+
+    .portfolio-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--purple);
+    }
+
+    .portfolio-image {
+      height: 230px;
+      background: linear-gradient(135deg, #16253a, #30204a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 55px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .portfolio-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: .5s;
+    }
+
+    .portfolio-card:hover .portfolio-image img {
+      transform: scale(1.07);
+    }
+
+    .portfolio-info {
+      padding: 20px;
+    }
+
+    .portfolio-info h3 {
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .portfolio-info p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .view-btn {
+      margin-top: 15px;
+      background: transparent;
+      border: 0;
+      color: var(--cyan);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .quote {
+      padding: 60px 25px;
+      text-align: center;
+      border-color: rgba(168,85,247,.35);
+    }
+
+    .quote h2 {
+      font-size: clamp(23px, 4vw, 38px);
+      line-height: 1.5;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .quote p {
+      color: var(--muted);
+      margin-top: 20px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+    }
+
+    .contact-info,
+    .contact-form {
+      padding: 30px;
+    }
+
+    .contact-info h3 {
+      font-size: 19px;
+      margin-bottom: 20px;
+    }
+
+    .contact-info p {
+      color: var(--muted);
+      margin: 16px 0;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .contact-info a {
+      color: var(--cyan);
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 15px;
+      background: rgba(0,0,0,.25);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      color: white;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--cyan);
+    }
+
+    .contact-form textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    footer {
+      padding: 30px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    footer p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 2;
+    }
+
+    footer a {
+      color: var(--cyan);
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 2000;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-content {
+      width: min(500px, 100%);
+      padding: 30px;
+      position: relative;
+    }
+
+    .modal-content h3 {
+      margin-bottom: 15px;
+    }
+
+    .modal-content p {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .close-modal {
+      position: absolute;
+      right: 18px;
+      top: 12px;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 25px;
+      cursor: pointer;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media(max-width: 800px) {
+      .services-grid,
+      .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media(max-width: 600px) {
+      .navbar {
+        padding: 13px 17px;
+      }
+
+      .logo {
+        font-size: 21px;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px;
+        background: rgba(15,16,32,.97);
+        border: 1px solid var(--border);
+        border-radius: 15px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      section {
+        padding: 75px 0;
+      }
+
+      .services-grid,
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-box {
+        padding: 25px;
+      }
+
+      .portfolio-image {
+        height: 250px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="background-glow">
+    <div class="glow one"></div>
+    <div class="glow two"></div>
+    <div class="glow three"></div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <a href="#home" class="logo">CAPTURE.</a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#home">HOME</a>
+      <a href="#about">ABOUT</a>
+      <a href="#services">SERVICES</a>
+      <a href="#portfolio">PORTFOLIO</a>
+      <a href="#contact">CONTACT</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content reveal">
+        <span class="tag">PHOTOGRAPHY • VIDEOGRAPHY • REELS</span>
+
+        <h1>
+          YOUR MOMENTS.<br>
+          <span class="gradient-text">OUR FRAME.</span>
+        </h1>
+
+        <p>
+          Every moment has a story. We capture your special memories
+          with creativity, passion and a cinematic touch.
+          From weddings and cars to events and reels — we capture it all.
+        </p>
+
+        <div class="buttons">
+          <a href="#portfolio" class="btn btn-primary">EXPLORE WORK ↗</a>
+          <a href="#contact" class="btn btn-outline">BOOK YOUR SHOOT</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="section-heading reveal">
+        <span class="tag">WHO WE ARE</span>
+        <h2>ABOUT <span class="gradient-text">CAPTURE</span></h2>
+        <p>Turning real moments into timeless memories.</p>
+      </div>
+
+      <div class="about-box glass reveal">
+        <p>
+          CAPTURE is a creative photography and videography brand
+          focused on capturing life's most meaningful moments.
+          Whether it's a wedding, a special celebration, an automotive
+          shoot, a business event or a cinematic reel, our goal is to
+          make every frame memorable. Your moments deserve to be
+          captured beautifully.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <div class="section-heading reveal">
+        <span class="tag">WHAT WE DO</span>
+        <h2>OUR <span class="gradient-text">SERVICES</span></h2>
+        <p>Creative visuals for every occasion.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card glass reveal">
+          <div class="service-icon">💍</div>
+          <h3>Wedding Shoots</h3>
+          <p>Beautiful wedding memories, candid moments and cinematic storytelling.</p>
+        </div>
+
+        <div class="service-card glass reveal">
+          <div class="service-icon">🚘</div>
+          <h3>Automotive Shoots</h3>
+          <p>Creative car photography and cinematic automotive videos.</p>
+        </div>
+
+        <div class="service-card glass reveal">
+          <div class="service-icon">🎬</div>
+          <h3>Instagram Reels</h3>
+          <p>Engaging short-form videos for creators, brands and special occasions.</p>
+        </div>
+
+        <div class="service-card glass reveal">
+          <div class="service-icon">🎉</div>
+          <h3>Events & Functions</h3>
+          <p>Capturing celebrations, parties, gatherings and memorable events.</p>
+        </div>
+
+        <div class="service-card glass reveal">
+          <div class="service-icon">🏢</div>
+          <h3>Business Shoots</h3>
+          <p>Professional visuals for offices, businesses, products and brands.</p>
+        </div>
+
+        <div class="service-card glass reveal">
+          <div class="service-icon">📸</div>
+          <h3>Creative Photography</h3>
+          <p>Unique concepts and creative photography for your special ideas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <div class="container">
+      <div class="section-heading reveal">
+        <span class="tag">OUR CREATIONS</span>
+        <h2>OUR <span class="gradient-text">PORTFOLIO</span></h2>
+        <p>A glimpse of moments captured by CAPTURE.</p>
+      </div>
+
+      <div class="filters reveal">
+        <button class="filter-btn active" data-filter="all">ALL</button>
+        <button class="filter-btn" data-filter="wedding">WEDDING</button>
+        <button class="filter-btn" data-filter="automotive">AUTOMOTIVE</button>
+        <button class="filter-btn" data-filter="reels">REELS</button>
+        <button class="filter-btn" data-filter="events">EVENTS</button>
+      </div>
+
+      <div class="portfolio-grid">
+
+        <div class="portfolio-card glass reveal" data-category="wedding">
+          <div class="portfolio-image">💍</div>
+          <div class="portfolio-info">
+            <h3>Wedding Stories</h3>
+            <p>Wedding photography & cinematic films</p>
+            <button class="view-btn" data-title="Wedding Stories" data-description="We capture beautiful wedding celebrations, emotions and unforgettable memories.">VIEW DETAILS ↗</button>
+          </div>
+        </div>
+
+        <div class="portfolio-card glass reveal" data-category="automotive">
+          <div class="portfolio-image">🚘</div>
+          <div class="portfolio-info">
+            <h3>Automotive Frames</h3>
+            <p>Creative car photography</p>
+            <button class="view-btn" data-title="Automotive Frames" data-description="Creative automotive visuals with cinematic angles and storytelling.">VIEW DETAILS ↗</button>
+          </div>
+        </div>
+
+        <div class="portfolio-card glass reveal" data-category="events">
+          <div class="portfolio-image">🎉</div>
+          <div class="portfolio-info">
+            <h3>Event Highlights</h3>
+            <p>Celebrations & special functions</p>
+            <button class="view-btn" data-title="Event Highlights" data-description="From celebrations to special functions, every important moment deserves a frame.">VIEW DETAILS ↗</button>
+          </div>
+        </div>
+
+        <div class="portfolio-card glass reveal" data-category="reels">
+          <div class="portfolio-image">🎬</div>
+          <div class="portfolio-info">
+            <h3>Cinematic Reels</h3>
+            <p>Creative short videos</p>
+            <button class="view-btn" data-title="Cinematic Reels" data-description="Creative and engaging reels for personal memories, creators and businesses.">VIEW DETAILS ↗</button>
+          </div>
+        </div>
+
+        <div class="portfolio-card glass reveal" data-category="wedding">
+          <div class="portfolio-image">❤️</div>
+          <div class="portfolio-info">
+            <h3>Couple Moments</h3>
+            <p>Beautiful couple photography</p>
+            <button class="view-btn" data-title="Couple Moments" data-description="Natural and memorable couple photography that tells your story.">VIEW DETAILS ↗</button>
+          </div>
+        </div>
+
+        <div class="portfolio-card glass reveal" data-category="events">
+          <div class="portfolio-image">✨</div>
+          <div class="portfolio-info">
+            <h3>Celebration Frames</h3>
+            <p>Special days & memorable moments</p>
+            <button class="view-btn" data-title="Celebration Frames" data-description="Capturing the energy, happiness and details of every celebration.">VIEW DETAILS ↗</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section>
+    <div class="container">
+      <div class="quote glass reveal">
+        <span class="tag">OUR PHILOSOPHY</span>
+        <h2>
+          "Some moments pass in seconds,
+          <span class="gradient-text">but memories last forever.</span>"
+        </h2>
+        <p>Your Moments. Our Frame.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-heading reveal">
+        <span class="tag">LET'S CONNECT</span>
+        <h2>GET IN <span class="gradient-text">TOUCH</span></h2>
+        <p>Have a project or event? Let's capture it together.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info glass reveal">
+          <h3>Let's Create Something Amazing</h3>
+
+          <p>📸 Photography & Videography</p>
+          <p>🎬 Reels & Cinematic Videos</p>
+          <p>💍 Weddings & Special Events</p>
+
+          <p>
+            Instagram:
+            <a href="https://www.instagram.com/captures_every_moments/"
+               target="_blank"
+               rel="noopener noreferrer">
+              @captures_every_moments ↗
+            </a>
+          </p>
+
+          <p>📍 Available for bookings and projects</p>
+
+          <div class="buttons">
+            <a class="btn btn-primary"
+               href="https://www.instagram.com/captures_every_moments/"
+               target="_blank"
+               rel="noopener noreferrer">
+              INSTAGRAM ↗
+            </a>
+          </div>
+        </div>
+
+        <form class="contact-form glass reveal" id="contactForm">
+          <input type="text" id="name" placeholder="Your Name" required>
+          <input type="email" id="email" placeholder="Your Email" required>
+          <input type="text" id="service" placeholder="Service Required">
+          <textarea id="message" placeholder="Tell us about your project..." required></textarea>
+          <button type="submit" class="btn btn-primary">SEND MESSAGE ↗</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="logo">CAPTURE.</div>
+      <p>Your Moments. Our Frame.</p>
+
+      <p>
+        Instagram:
+        <a href="https://www.instagram.com/captures_every_moments/"
+           target="_blank"
+           rel="noopener noreferrer">
+          @captures_every_moments ↗
+        </a>
+      </p>
+
+      <p>© <span id="year"></span> CAPTURE. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- PROJECT MODAL -->
+  <div class="modal" id="projectModal">
+    <div class="modal-content glass">
+      <button class="close-modal" id="closeModal" aria-label="Close">×</button>
+      <h3 id="modalTitle"></h3>
+      <p id="modalDescription"></p>
+    </div>
+  </div>
+
+  <script>
+    // Mobile navigation
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+      });
+    });
+
+    // Portfolio filters
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const portfolioCards = document.querySelectorAll('.portfolio-card');
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        filterButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+
+        const filter = button.dataset.filter;
+
+        portfolioCards.forEach(card => {
+          const matches =
+            filter === 'all' || card.dataset.category === filter;
+
+          card.style.display = matches ? '' : 'none';
+        });
+      });
+    });
+
+    // Portfolio project modal
+    const modal = document.getElementById('projectModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDescription = document.getElementById('modalDescription');
+
+    document.querySelectorAll('.view-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        modalTitle.textContent = button.dataset.title;
+        modalDescription.textContent = button.dataset.description;
+        modal.classList.add('show');
+      });
+    });
+
+    function closeModal() {
+      modal.classList.remove('show');
+    }
+
+    document.getElementById('closeModal').addEventListener('click', closeModal);
+
+    modal.addEventListener('click', event => {
+      if (event.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeModal();
+    });
+
+    // Scroll reveal animations
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(element => {
+      revealObserver.observe(element);
+    });
+
+    // Contact form opens an email draft
+    document.getElementById('contactForm').addEventListener('submit', event => {
+      event.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const service = document.getElementById('service').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      const subject = encodeURIComponent('CAPTURE Website Enquiry');
+      const body = encodeURIComponent(
+        `Name: ${name}\nEmail: ${email}\nService: ${service}\nMessage: ${message}`
+      );
+
+      window.location.href = `mailto:yourmail@example.com?subject=${subject}&body=${body}`;
+    });
+
+    // Current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
